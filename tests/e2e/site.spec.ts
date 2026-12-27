@@ -406,13 +406,74 @@ test.describe('privacy landing page', () => {
     await expectNoA11yViolations(page);
   });
 
-  test('builds the WhatsApp message from the marked options', async ({ page }) => {
+  test('every WhatsApp button carries the marked options', async ({ page }) => {
     await page.goto('/hagnat-pratiyut/index.html');
     await page.click('.chip >> nth=0');
     await page.fill('#business-field', 'קליניקה');
-    await expect(page.locator('#message-preview')).toContainText('עסק בתחום קליניקה');
+    await expect(page.locator('#message-preview')).toContainText('תחום העסק: קליניקה');
     await expect(page.locator('#message-preview')).toContainText('אתר עם טופס פנייה');
-    const href = (await page.locator('#message-link').getAttribute('href')) ?? '';
-    expect(decodeURIComponent(href)).toContain('קליניקה');
+    const links = await page
+      .locator('a[href^="https://wa.me/"]')
+      .evaluateAll((all) => all.map((link) => decodeURIComponent(link.getAttribute('href') ?? '')));
+    expect(links).toHaveLength(3);
+    for (const link of links) {
+      expect(link).toContain('עסק בתחום קליניקה');
+      expect(link).toContain('אתר עם טופס פנייה');
+    }
+  });
+
+  test('the form sends the contact details with the marked options', async ({ page }) => {
+    let body = '';
+    let requests = 0;
+    await mockWeb3Forms(page, async (route) => {
+      requests += 1;
+      body = route.request().postData() ?? '';
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"success":true}',
+      });
+    });
+    await page.goto('/hagnat-pratiyut/index.html');
+    await page.click('.chip >> nth=0');
+    await page.click('.chip >> nth=4');
+    await page.fill('#business-field', 'קליניקה');
+    await page.fill('#fname', 'בדיקה');
+    await page.fill('#fphone', '0541234567');
+    await page.click('#submitBtn');
+    await expect(page.locator('#fconsent')).toBeFocused();
+    await expectNoA11yViolations(page, '#check');
+    expect(requests).toBe(0);
+    await page.check('#fconsent');
+    await page.click('#submitBtn');
+    await expect(page.locator('#formMsg')).toHaveText('הפרטים נשלחו. נחזור אליכם בהקדם.');
+    expect(requests).toBe(1);
+    expect(/name="phone"\r\n\r\n([^\r]*)/.exec(body)?.[1]).toBe('0541234567');
+    expect(body).toContain('תחום העסק: קליניקה');
+    expect(body).toContain('סומן בעמוד: אתר עם טופס פנייה, מצלמות');
+    expect(body).toContain('עמוד הגנת הפרטיות לעסקים');
+    await expect(page.locator('.chip[aria-pressed="true"]')).toHaveCount(0);
+    await expect(page.locator('#message-preview')).toHaveText('תחום העסק: לא צוין');
+  });
+
+  test('a failed send keeps everything the visitor filled in', async ({ page }) => {
+    await mockWeb3Forms(page, (route) =>
+      route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' }),
+    );
+    await page.goto('/hagnat-pratiyut/index.html');
+    await page.click('.chip >> nth=1');
+    await page.fill('#fname', 'בדיקה');
+    await page.fill('#fphone', '0541234567');
+    await page.check('#fconsent');
+    await page.click('#submitBtn');
+    await expect(page.locator('#formMsg')).toContainText('שגיאה בשליחה');
+    await expect(page.locator('#fname')).toHaveValue('בדיקה');
+    await expect(page.locator('.chip[aria-pressed="true"]')).toHaveCount(1);
+  });
+
+  test('the policy link opens the full policy', async ({ page }) => {
+    await page.goto('/index.html#privacyModal');
+    await expect(page.locator('#privacyModal')).toHaveClass(/open/);
+    await expect(page.locator('#privacyModal')).toContainText('תחום העסק ומה שסימנתם');
   });
 });

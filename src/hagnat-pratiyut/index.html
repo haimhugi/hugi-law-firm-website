@@ -52,12 +52,12 @@
             מכינים מדיניות ונהלים, ומסדירים את ההסכמים עם הספקים.
           </p>
           <div class="actions">
+            <a class="btn btn-gold" href="#check">השאירו פרטים</a>
             <a
-              class="btn btn-gold"
+              class="btn btn-line"
               href="https://wa.me/972542488929?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A2%D7%A1%D7%A7%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%A1%D7%93%D7%99%D7%A8%20%D7%91%D7%95%20%D7%90%D7%AA%20%D7%94%D7%92%D7%A0%D7%AA%20%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA."
               >שלחו הודעה בוואטסאפ</a
             >
-            <a class="btn btn-line" href="#check">מה קיים אצלכם בעסק?</a>
           </div>
           <p class="hero-note"><a href="#pratim">לפני שפונים: מה קורה עם הפרטים שלכם?</a></p>
         </div>
@@ -70,7 +70,7 @@
         <div class="wrap split">
           <div class="split-wide">
             <h2 id="check-title">מה קיים אצלכם בעסק?</h2>
-            <p>סמנו מה שמתאים, ונכין לכם הודעה מסודרת. כך השיחה מתחילה ישר מהנושא.</p>
+            <p>סמנו מה שמתאים והשאירו שם וטלפון. הכול מגיע אלינו יחד, ונחזור אליכם.</p>
             <div class="chips" role="group" aria-labelledby="check-title">
               <button class="chip" type="button" aria-pressed="false">אתר עם טופס פנייה</button>
               <button class="chip" type="button" aria-pressed="false">רשימת דיוור</button>
@@ -91,22 +91,89 @@
               placeholder="לדוגמה: קליניקה, חנות אונליין"
             />
           </div>
-          <div class="message-card">
-            <h3>ההודעה שלכם</h3>
-            <p id="message-preview" class="message" aria-live="polite">
-              שלום, יש לי עסק ואני רוצה להסדיר בו את הגנת הפרטיות.
+          <form
+            class="message-card"
+            id="contactForm"
+            method="POST"
+            action="https://api.web3forms.com/submit"
+            aria-labelledby="form-title"
+            novalidate
+          >
+            <input type="hidden" name="access_key" value="1a0016e0-66ca-4af5-90ad-bec772e56fe8" />
+            <input type="hidden" name="subject" value="פנייה חדשה - עמוד הגנת הפרטיות לעסקים" />
+            <input type="hidden" name="from_name" value="אתר חוגי — הגנת הפרטיות לעסקים" />
+            <input type="hidden" name="redirect" value="false" />
+            <input type="hidden" id="fmsg" name="message" value="תחום העסק: לא צוין" />
+            <input
+              type="checkbox"
+              name="botcheck"
+              class="hp-field"
+              tabindex="-1"
+              aria-hidden="true"
+            />
+            <h3 id="form-title">לאן לחזור אליכם?</h3>
+            <div>
+              <label class="field-label" for="fname">שם מלא</label>
+              <input
+                class="field"
+                type="text"
+                id="fname"
+                name="name"
+                required
+                autocomplete="name"
+                aria-describedby="fname-error"
+              />
+              <p id="fname-error" class="field-error" role="alert" hidden></p>
+            </div>
+            <div>
+              <label class="field-label" for="fphone">טלפון</label>
+              <input
+                class="field"
+                type="tel"
+                id="fphone"
+                name="phone"
+                required
+                autocomplete="tel"
+                aria-describedby="fphone-error"
+              />
+              <p id="fphone-error" class="field-error" role="alert" hidden></p>
+            </div>
+            <div class="message-box">
+              <p class="field-label">יישלח גם:</p>
+              <p id="message-preview" class="message" aria-live="polite">תחום העסק: לא צוין</p>
+            </div>
+            <div>
+              <div class="check-row">
+                <input
+                  type="checkbox"
+                  id="fconsent"
+                  name="privacy_consent"
+                  value="אושרה מדיניות הפרטיות (גרסת דצמבר 2026)"
+                  required
+                  aria-describedby="fconsent-error"
+                />
+                <label for="fconsent">קראתי את מדיניות הפרטיות ואני מסכים/ה לה</label>
+              </div>
+              <p class="small">
+                <a href="/#privacyModal" target="_blank" rel="noopener"
+                  >לקריאת מדיניות הפרטיות (נפתח בלשונית חדשה)</a
+                >
+              </p>
+              <p id="fconsent-error" class="field-error" role="alert" hidden></p>
+            </div>
+            <button type="submit" class="btn btn-gold" id="submitBtn">שליחת הפרטים</button>
+            <p id="formMsg" class="form-status" role="status" aria-live="polite"></p>
+            <p class="small">
+              אין חובה למסור את הפרטים, והם ישמשו אותנו לטיפול בפנייה ולחזרה אליכם. אל תכתבו כאן
+              מידע רגיש או פרטים של לקוחות. <a href="#pratim">מה קורה עם הפרטים שלכם?</a>
             </p>
             <a
-              class="btn btn-gold"
+              class="btn btn-line"
               id="message-link"
               href="https://wa.me/972542488929?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A2%D7%A1%D7%A7%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%A1%D7%93%D7%99%D7%A8%20%D7%91%D7%95%20%D7%90%D7%AA%20%D7%94%D7%92%D7%A0%D7%AA%20%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA."
-              >פתחו את ההודעה בוואטסאפ</a
+              >או שלחו את זה בוואטסאפ</a
             >
-            <p class="small">
-              ההודעה מגיעה אלינו רק אחרי שתלחצו על שליחה בוואטסאפ. אל תכתבו בה מידע רגיש או פרטים של
-              לקוחות. <a href="#pratim">מה קורה עם הפרטים שלכם?</a>
-            </p>
-          </div>
+          </form>
         </div>
       </section>
 
@@ -258,8 +325,9 @@
         <h2 id="closing-title">רוצים לדעת מה כבר קיים אצלכם ומה חסר?</h2>
         <p>כתבו לנו מה תחום העסק ומה אתם רוצים להסדיר.</p>
         <div class="actions">
+          <a class="btn btn-gold" href="#check">השאירו פרטים</a>
           <a
-            class="btn btn-gold"
+            class="btn btn-line"
             href="https://wa.me/972542488929?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A2%D7%A1%D7%A7%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%A1%D7%93%D7%99%D7%A8%20%D7%91%D7%95%20%D7%90%D7%AA%20%D7%94%D7%92%D7%A0%D7%AA%20%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA."
             >שלחו הודעה בוואטסאפ</a
           >
@@ -276,12 +344,14 @@
           <h2 class="split-narrow" id="details-title">מה קורה עם הפרטים שלכם?</h2>
           <div class="split-wide notice">
             <p>
-              כשאתם שולחים הודעה או מתקשרים, אנחנו מקבלים את מספר הטלפון שלכם, את השם שמופיע אצלכם
+              כשאתם ממלאים את הטופס, אנחנו מקבלים את השם, הטלפון, תחום העסק ומה שסימנתם. כשאתם
+              שולחים הודעה או מתקשרים, אנחנו מקבלים את מספר הטלפון שלכם, את השם שמופיע אצלכם
               בוואטסאפ ואת מה שמסרתם. החוק לא מחייב אתכם למסור את הפרטים, אבל בלעדיהם לא נוכל לחזור
               אליכם.
             </p>
             <p>
-              הפרטים משמשים לטיפול בפנייה ולחזרה אליכם, ומגיעים לעורכי הדין במשרד שמטפלים בה. הודעת
+              הפרטים משמשים לטיפול בפנייה ולחזרה אליכם, ומגיעים לעורכי הדין במשרד שמטפלים בה. הטופס
+              מגיע לדוא״ל של המשרד דרך Web3Forms ו-Microsoft, ששומרות מידע גם מחוץ לישראל. הודעת
               וואטסאפ עוברת דרך חברת Meta, שפועלת גם מחוץ לישראל, ובשליחתה אתם מסכימים לכך. מעדיפים
               בלי וואטסאפ? התקשרו: <a href="tel:0542488929"><bdi>054-248-8929</bdi></a
               >.
@@ -289,8 +359,8 @@
             <p>
               בעל השליטה במידע הוא משרד עורכי דין חוגי, ז׳בוטינסקי 7, קומה 37, רמת גן. אפשר לבקש
               לעיין במידע שלכם, לתקן אותו או לבקש למחוק אותו:
-              <a href="mailto:yakovhadv@outlook.co.il">yakovhadv@outlook.co.il</a>. המדיניות המלאה
-              נמצאת בתחתית <a href="/">דף הבית</a>.
+              <a href="mailto:yakovhadv@outlook.co.il">yakovhadv@outlook.co.il</a>.
+              <a href="/#privacyModal">למדיניות הפרטיות המלאה</a>.
             </p>
           </div>
         </div>

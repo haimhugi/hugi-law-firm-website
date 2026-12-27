@@ -302,6 +302,60 @@ h1 { font-size: clamp(2.5rem, 6vw, 4.2rem); }
   white-space: pre-line;
 }
 
+.message-card .field { max-width: none; }
+.message-card .field-label { font-size: 1rem; }
+
+.message-box {
+  padding: 12px 14px;
+  border: 1px solid #46527A;
+  border-radius: 6px;
+}
+
+.hp-field { display: none; }
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.check-row input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--gold);
+}
+
+.field-error {
+  margin-top: 6px;
+  color: #FFB9AE;
+  font-size: 0.95rem;
+}
+.field[aria-invalid="true"] { border: 2px solid #E5533D; }
+
+.form-status:empty { display: none; }
+
+.form-status.is-ok {
+  color: #A9E3B4;
+  font-weight: 700;
+}
+
+.form-status.is-error {
+  color: #FFB9AE;
+  font-weight: 700;
+}
+
+button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
 .small {
   color: #C9D0E0;
   font-size: 0.9rem;

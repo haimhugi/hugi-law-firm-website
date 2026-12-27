@@ -51,6 +51,10 @@ initNavPicker(navPick, escapeStack);
 initAccordion(document);
 
 const modals = initModals(document, escapeStack, pageScroll);
+// Other pages link to the policy as /#privacyModal, so it opens on arrival.
+if (location.hash === '#privacyModal') {
+  document.querySelector<HTMLElement>('#site-footer [data-open-modal="privacyModal"]')?.click();
+}
 
 initA11yPanel({
   root: document.documentElement,
