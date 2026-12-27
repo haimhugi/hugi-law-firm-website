@@ -246,7 +246,7 @@ test.describe('contact form', () => {
     await page.click('#submitBtn');
     await expect(page.locator('#formMsg')).toHaveText('ההודעה נשלחה בהצלחה. נחזור אליכם בהקדם.');
     expect(sentPhone).toBe('נייד: 054 123 4567');
-    expect(sentConsent).toBe('אושרה מדיניות הפרטיות (גרסת נובמבר 2026)');
+    expect(sentConsent).toBe('אושרה מדיניות הפרטיות (גרסת דצמבר 2026)');
     await expect(page.locator('#fname')).toHaveValue('');
     await expect(page.locator('#fconsent')).not.toBeChecked();
     await expect(page.locator('#submitBtn')).toBeEnabled();
@@ -392,5 +392,27 @@ test.describe('layout', () => {
         .map((el) => el.textContent.trim());
     });
     expect(covered).toEqual([]);
+  });
+});
+
+test.describe('privacy landing page', () => {
+  test('is accessible and stays within a phone screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/hagnat-pratiyut/index.html');
+    await expect(page.locator('h1')).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+    await expectNoA11yViolations(page);
+  });
+
+  test('builds the WhatsApp message from the marked options', async ({ page }) => {
+    await page.goto('/hagnat-pratiyut/index.html');
+    await page.click('.chip >> nth=0');
+    await page.fill('#business-field', 'קליניקה');
+    await expect(page.locator('#message-preview')).toContainText('עסק בתחום קליניקה');
+    await expect(page.locator('#message-preview')).toContainText('אתר עם טופס פנייה');
+    const href = (await page.locator('#message-link').getAttribute('href')) ?? '';
+    expect(decodeURIComponent(href)).toContain('קליניקה');
   });
 });
